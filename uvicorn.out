@@ -1,0 +1,8 @@
+INFO:     127.0.0.1:51221 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51221 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52981 - "GET /api/rates/latest HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52994 - "GET /api/rates/latest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64245 - "GET /api/rates/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64246 - "POST /api/scrape HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61471 - "GET /api/rates/history HTTP/1.1" 200 OK

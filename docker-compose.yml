@@ -1,0 +1,27 @@
+services:
+  bcv_api:
+    build: .
+    container_name: bcv_api
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file: .env
+    environment:
+      - DATABASE=/data/bcv_rates.db
+    volumes:
+      - ./data:/data          # persistencia SQLite
+    restart: always
+
+  # Cron diario (00:00:01) que ejecuta el scraping en el mismo contenedor/imagen
+  bcv_cron:
+    build: .
+    container_name: bcv_cron
+    env_file: .env
+    environment:
+      - DATABASE=/data/bcv_rates.db
+    volumes:
+      - ./data:/data
+    restart: always
+    command: >
+      sh -c "echo '1 0 * * * root cd /app && python scripts/sync_bcv.py >> /var/log/bcv_cron.log 2>&1'
+       > /etc/cron.d/bcv && echo '' >> /etc/cron.d/bcv && chmod 0644 /etc/cron.d/bcv
+       && cron -f"

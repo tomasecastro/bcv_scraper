@@ -1,0 +1,17 @@
+# Entorno
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Datos y logs
+data/
+*.db
+*.log
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
