@@ -15,3 +15,7 @@ data/
 .vscode/
 .idea/
 .DS_Store
+
+# [002-CONSTITUTION] copia runtime de constitution (no versionar)
+.specify/constitution.md
+
